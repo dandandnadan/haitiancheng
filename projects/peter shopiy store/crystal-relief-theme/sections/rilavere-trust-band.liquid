@@ -1,0 +1,43 @@
+<section class="rilavere-trust-band">
+  <div class="page-width">
+    <ul class="rilavere-trust-band__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.label | escape }}</strong>
+          {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rilavere trust band",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "statement",
+      "name": "Statement",
+      "settings": [
+        { "type": "text", "id": "label", "default": "ORIGINAL RILAVERE PROVENANCE", "label": "Label" },
+        { "type": "text", "id": "text", "label": "Optional supporting text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere trust band",
+      "blocks": [
+        { "type": "statement", "settings": { "label": "ORIGINAL RILAVERE PROVENANCE" } },
+        { "type": "statement", "settings": { "label": "DIMENSIONAL RELIEF SURFACE" } },
+        { "type": "statement", "settings": { "label": "SHAPED BY LIGHT & COLOR" } },
+        { "type": "statement", "settings": { "label": "CHECKOUT POWERED BY SHOPIFY" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

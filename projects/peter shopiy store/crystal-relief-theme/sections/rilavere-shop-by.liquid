@@ -1,0 +1,120 @@
+{%- liquid
+  assign size_link_count = 0
+  assign colour_link_count = 0
+  for block in section.blocks
+    if block.settings.link != blank and block.settings.group == 'size'
+      assign size_link_count = size_link_count | plus: 1
+    elsif block.settings.link != blank and block.settings.group == 'colour'
+      assign colour_link_count = colour_link_count | plus: 1
+    endif
+  endfor
+  assign render_shop_by = false
+  if request.design_mode or size_link_count > 0 and colour_link_count > 0
+    assign render_shop_by = true
+  endif
+-%}
+{%- if render_shop_by -%}
+<section class="rilavere-shop-by">
+  <div class="page-width">
+    <div class="rilavere-section-heading">
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <rilavere-tabs data-controller="rilavere-tabs.js">
+      <div class="rilavere-shop-by__tabs" role="tablist" aria-label="Artwork discovery">
+        <button class="rilavere-shop-by__tab" type="button" role="tab" id="SizeTab-{{ section.id }}" aria-controls="SizePanel-{{ section.id }}" aria-selected="true" tabindex="0">Shop by Size</button>
+        <button class="rilavere-shop-by__tab" type="button" role="tab" id="ColourTab-{{ section.id }}" aria-controls="ColourPanel-{{ section.id }}" aria-selected="false" tabindex="-1">Art by Colour</button>
+      </div>
+
+      <div id="SizePanel-{{ section.id }}" role="tabpanel" aria-labelledby="SizeTab-{{ section.id }}">
+        <div class="rilavere-shop-by__track" tabindex="0">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.group == 'size' and block.settings.link != blank -%}
+              <a class="rilavere-shop-by__card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '400, 600, 900, 1200, 1400', sizes: '(min-width: 990px) 31vw, 82vw', loading: 'lazy', class: 'rilavere-shop-by__image', alt: block.settings.label }}
+                {%- else -%}
+                  {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-shop-by__image', alt: block.settings.label %}
+                {%- endif -%}
+                <h3>{{ block.settings.label | escape }}</h3>
+                {%- if block.settings.descriptor != blank -%}<p>{{ block.settings.descriptor | escape }}</p>{%- endif -%}
+              </a>
+            {%- elsif block.settings.group == 'size' and request.design_mode -%}
+              <div class="rilavere-shop-by__card" {{ block.shopify_attributes }}>
+                {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-shop-by__image', alt: block.settings.label %}
+                <h3>{{ block.settings.label | escape }}</h3>{% if request.design_mode %}<p>Add a valid destination link before publishing.</p>{% endif %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div id="ColourPanel-{{ section.id }}" role="tabpanel" aria-labelledby="ColourTab-{{ section.id }}" hidden>
+        <div class="rilavere-shop-by__track" tabindex="0">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.group == 'colour' and block.settings.link != blank -%}
+              <a class="rilavere-shop-by__card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '400, 600, 900, 1200, 1400', sizes: '(min-width: 990px) 31vw, 82vw', loading: 'lazy', class: 'rilavere-shop-by__image', alt: block.settings.label }}
+                {%- else -%}
+                  {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-shop-by__image', alt: block.settings.label %}
+                {%- endif -%}
+                <h3>{{ block.settings.label | escape }}</h3>
+                {%- if block.settings.descriptor != blank -%}<p>{{ block.settings.descriptor | escape }}</p>{%- endif -%}
+              </a>
+            {%- elsif block.settings.group == 'colour' and request.design_mode -%}
+              <div class="rilavere-shop-by__card" {{ block.shopify_attributes }}>
+                {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-shop-by__image', alt: block.settings.label %}
+                <h3>{{ block.settings.label | escape }}</h3>{% if request.design_mode %}<p>Add a valid destination link before publishing.</p>{% endif %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </rilavere-tabs>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rilavere size and colour",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "default": "Find the right presence.", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>Begin with scale or let colour lead the way.</p>", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "destination",
+      "name": "Discovery destination",
+      "settings": [
+        { "type": "select", "id": "group", "label": "Group", "options": [{ "value": "size", "label": "Size" }, { "value": "colour", "label": "Colour" }], "default": "size" },
+        { "type": "text", "id": "label", "default": "Small", "label": "Label" },
+        { "type": "text", "id": "descriptor", "label": "Optional descriptor" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Destination" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere size and colour",
+      "blocks": [
+        { "type": "destination", "settings": { "group": "size", "label": "Small" } },
+        { "type": "destination", "settings": { "group": "size", "label": "Medium" } },
+        { "type": "destination", "settings": { "group": "size", "label": "Large" } },
+        { "type": "destination", "settings": { "group": "size", "label": "Statement" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Warm Neutrals" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Blue & Teal" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Green" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Red & Amber" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Black & White" } },
+        { "type": "destination", "settings": { "group": "colour", "label": "Multicolour" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

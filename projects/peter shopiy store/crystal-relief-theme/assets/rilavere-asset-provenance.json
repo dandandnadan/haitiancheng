@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "filename": "rilavere-life-tree-hero.webp",
+      "kind": "AI-assisted scene composite",
+      "origin": "OpenAI imagegen scene created for the approved 2026-08-25 Rilavere hero",
+      "source": "../crystal-relief-preview/assets/life-tree-scene-v1.png",
+      "product_references": [
+        "../产品的一些实拍图片/d0597256-4bc6-4aff-907c-8e1c793287c0.jpg",
+        "../产品的一些实拍图片/4ad051b9-1172-4220-90c9-57522ac4433f.jpg",
+        "../产品的一些实拍图片/cadac025-5ef4-4c23-b75a-0480caa91538.jpg"
+      ],
+      "usage_boundary": "Brand atmosphere and homepage hero only; not evidence of product dimensions, room scale, materials, or included installation hardware."
+    },
+    {
+      "filename": "rilavere-relief-detail.webp",
+      "kind": "Browser-safe derivative of real product photography",
+      "origin": "Real Rilavere product macro photograph",
+      "source": "../产品的一些实拍图片/cadac025-5ef4-4c23-b75a-0480caa91538.jpg",
+      "conversion": "HEIC grid decoded with FFmpeg and resized to a 1600px WebP derivative",
+      "usage_boundary": "Observable raised color and highlight detail only; no unsupported material claim."
+    },
+    {
+      "filename": "rilavere-relief-angle.webp",
+      "kind": "Browser-safe derivative of real product photography",
+      "origin": "Real Rilavere product angled macro photograph",
+      "source": "../产品的一些实拍图片/667a75e0-7f03-4a13-a88f-3c9c2358e139.jpg",
+      "conversion": "HEIC grid decoded with FFmpeg and resized to a 1600px WebP derivative",
+      "usage_boundary": "Observable relief depth and reflected light only; no unsupported height or material claim."
+    },
+    {
+      "filename": "rilavere-primary-logo-light.svg",
+      "kind": "Background-specific theme derivative of the approved Rilavere v0.1 primary Logo",
+      "origin": "Approved Rilavere primary Logo geometry recolored for dark surfaces",
+      "source": "rilavere-primary-logo.svg",
+      "conversion": "Geometry preserved; Near-Black Ink changed to Warm-White Surface and detail accents to Amber Edge Light",
+      "usage_boundary": "Dark video and dark brand surfaces only; not a new Logo or replacement identity."
+    },
+    {
+      "filename": "rilavere-concept-film-v1.mp4",
+      "kind": "Branded derivative of approved concept video",
+      "origin": "Concept Video 2 with the superseded closing identity covered by the approved Rilavere v0.1 primary Logo",
+      "source": "../概念视频2.mp4",
+      "conversion": "Editable ChatCut timeline export; 1920x1080 H.264; Rilavere closing card at 25–30 seconds; delivery derivative compressed with FFmpeg CRF 24, fast-start enabled, audio removed",
+      "usage_boundary": "Homepage brand atmosphere only; not evidence of product dimensions, materials, inventory, manufacturing process, or included installation."
+    },
+    {
+      "filename": "rilavere-concept-film-poster.webp",
+      "kind": "Poster frame from the approved Rilavere concept-film derivative",
+      "origin": "Frame extracted at 15 seconds from rilavere-concept-film-v1.mp4",
+      "source": "rilavere-concept-film-v1.mp4",
+      "conversion": "FFmpeg WebP still, quality 84, 1920x1080",
+      "usage_boundary": "Concept-film poster and reduced-motion fallback only; not a purchasable product image."
+    },
+    {
+      "filename": "rilavere-preview-buffalo.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-0156f7c8-f95d-4923-a4d2-830bed45dc46.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    },
+    {
+      "filename": "rilavere-preview-cardinal.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-fde74da7-4944-43d1-b629-df8129a1402b.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    },
+    {
+      "filename": "rilavere-preview-owl.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-eabf856b-e0d5-42df-8db9-6e098ac12c6f.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    },
+    {
+      "filename": "rilavere-preview-holiday.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-bbbc5043-a1ea-41df-b6f9-ae9b6b8d12f3.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    },
+    {
+      "filename": "rilavere-preview-lighthouse.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-86cb4278-5a78-460a-9dd6-435f8439ce58.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    },
+    {
+      "filename": "rilavere-preview-mermaid.webp",
+      "kind": "Browser-safe derivative of Kevin-generated concept artwork",
+      "origin": "Kevin-generated Rilavere relief-art concept",
+      "source": "../产品的一些实拍图片/KEVIN生成浮雕画/exec-54ced9bc-bc83-45b1-9b49-693854c419b6.png",
+      "conversion": "FFmpeg WebP resized to 960px maximum width, quality 72",
+      "usage_boundary": "Theme Editor preview imagery only until linked to a real Shopify product or collection; no price, inventory, ranking, or availability claim."
+    }
+  ]
+}

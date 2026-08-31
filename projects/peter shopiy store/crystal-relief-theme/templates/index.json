@@ -1,0 +1,211 @@
+{
+  "sections": {
+    "rilavere_hero": {
+      "type": "rilavere-hero",
+      "settings": {
+        "overlay_opacity": 45,
+        "enable_motion": true,
+        "heading": "COLOR, HELD IN RELIEF.",
+        "text": "<p>Dimensional artwork shaped by color, light, and a raised surface.</p>",
+        "primary_label": "Browse pieces",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "See the relief",
+        "secondary_link": "#RilavereRelief"
+      }
+    },
+    "rilavere_brand_origin": {
+      "type": "rilavere-brand-origin",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_seal": true,
+        "heading": "Art beyond the surface.",
+        "text": "<p>Rilavere explores the space beyond the flat print—where light catches raised detail and color takes on a changing presence.</p>",
+        "link_label": "Our approach",
+        "link": ""
+      }
+    },
+    "selected_pieces": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "layout_style": "rilavere_rail",
+        "title": "Selected Pieces.",
+        "heading_size": "h1",
+        "description": "<p>A considered introduction to the Rilavere collection.</p>",
+        "show_description": false,
+        "description_style": "body",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "link",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rilavere_reviews": {
+      "type": "rilavere-reviews",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "What collectors say.",
+        "text": "<p>Real customer experiences will appear here after their sources are recorded.</p>"
+      }
+    },
+    "rilavere_art_finder": {
+      "type": "rilavere-art-finder",
+      "blocks": {
+        "subject_tree": { "type": "option", "settings": { "group": "subject", "label": "Tree of Life", "value": "Tree of Life" } },
+        "subject_nature": { "type": "option", "settings": { "group": "subject", "label": "Nature & Wildlife", "value": "Nature & Wildlife" } },
+        "subject_coastal": { "type": "option", "settings": { "group": "subject", "label": "Coastal & Ocean", "value": "Coastal & Ocean" } },
+        "subject_holiday": { "type": "option", "settings": { "group": "subject", "label": "Holiday & Winter", "value": "Holiday & Winter" } },
+        "subject_fantasy": { "type": "option", "settings": { "group": "subject", "label": "Fantasy & Myth", "value": "Fantasy & Myth" } },
+        "mood_calm": { "type": "option", "settings": { "group": "mood", "label": "Calm", "value": "Calm" } },
+        "mood_luminous": { "type": "option", "settings": { "group": "mood", "label": "Luminous", "value": "Luminous" } },
+        "mood_dramatic": { "type": "option", "settings": { "group": "mood", "label": "Dramatic", "value": "Dramatic" } },
+        "mood_joyful": { "type": "option", "settings": { "group": "mood", "label": "Joyful", "value": "Joyful" } },
+        "mood_mysterious": { "type": "option", "settings": { "group": "mood", "label": "Mysterious", "value": "Mysterious" } },
+        "mood_festive": { "type": "option", "settings": { "group": "mood", "label": "Festive", "value": "Festive" } },
+        "format_portrait": { "type": "option", "settings": { "group": "format", "label": "Portrait", "value": "Portrait" } },
+        "format_square": { "type": "option", "settings": { "group": "format", "label": "Square", "value": "Square" } },
+        "format_landscape": { "type": "option", "settings": { "group": "format", "label": "Landscape", "value": "Landscape" } }
+      },
+      "block_order": ["subject_tree", "subject_nature", "subject_coastal", "subject_holiday", "subject_fantasy", "mood_calm", "mood_luminous", "mood_dramatic", "mood_joyful", "mood_mysterious", "mood_festive", "format_portrait", "format_square", "format_landscape"],
+      "settings": {
+        "heading": "Find the piece that feels like you.",
+        "text": "<p>Choose a subject, a mood, and a format to browse matching pieces.</p>",
+        "pending_text": "<p>Art Finder matching will open after the catalogue filters are ready. Until then, browse every available piece.</p>",
+        "results_collection": "all",
+        "enable_matching": false,
+        "subject_filter_key": "filter.p.m.custom.subject",
+        "mood_filter_key": "filter.p.m.custom.mood",
+        "format_filter_key": "filter.p.m.custom.format",
+        "button_label": "Browse matching pieces"
+      }
+    },
+    "rilavere_concept_video": {
+      "type": "rilavere-concept-video",
+      "settings": {
+        "description": "A close study of Rilavere relief artwork moving through colour, light, scale, and interior settings.",
+        "link_label": "",
+        "link": ""
+      }
+    },
+    "rilavere_shop_by": {
+      "type": "rilavere-shop-by",
+      "blocks": {
+        "size_small": { "type": "destination", "settings": { "group": "size", "label": "Small", "descriptor": "" } },
+        "size_medium": { "type": "destination", "settings": { "group": "size", "label": "Medium", "descriptor": "" } },
+        "size_large": { "type": "destination", "settings": { "group": "size", "label": "Large", "descriptor": "" } },
+        "size_statement": { "type": "destination", "settings": { "group": "size", "label": "Statement", "descriptor": "" } },
+        "colour_neutral": { "type": "destination", "settings": { "group": "colour", "label": "Warm Neutrals", "descriptor": "" } },
+        "colour_blue": { "type": "destination", "settings": { "group": "colour", "label": "Blue & Teal", "descriptor": "" } },
+        "colour_green": { "type": "destination", "settings": { "group": "colour", "label": "Green", "descriptor": "" } },
+        "colour_red": { "type": "destination", "settings": { "group": "colour", "label": "Red & Amber", "descriptor": "" } },
+        "colour_black": { "type": "destination", "settings": { "group": "colour", "label": "Black & White", "descriptor": "" } },
+        "colour_multi": { "type": "destination", "settings": { "group": "colour", "label": "Multicolour", "descriptor": "" } }
+      },
+      "block_order": ["size_small", "size_medium", "size_large", "size_statement", "colour_neutral", "colour_blue", "colour_green", "colour_red", "colour_black", "colour_multi"],
+      "settings": {
+        "heading": "Find the right presence.",
+        "text": "<p>Begin with scale or let colour lead the way.</p>"
+      }
+    },
+    "rilavere_new_arrivals": {
+      "type": "rilavere-new-arrivals",
+      "blocks": {
+        "preview_1": { "type": "preview", "settings": { "label": "Preview artwork 1" } },
+        "preview_2": { "type": "preview", "settings": { "label": "Preview artwork 2" } },
+        "preview_3": { "type": "preview", "settings": { "label": "Preview artwork 3" } },
+        "preview_4": { "type": "preview", "settings": { "label": "Preview artwork 4" } },
+        "preview_5": { "type": "preview", "settings": { "label": "Preview artwork 5" } },
+        "preview_6": { "type": "preview", "settings": { "label": "Preview artwork 6" } }
+      },
+      "block_order": ["preview_1", "preview_2", "preview_3", "preview_4", "preview_5", "preview_6"],
+      "settings": {
+        "heading": "New Arrivals.",
+        "text": "<p>New forms and subjects being prepared for the Rilavere collection.</p>",
+        "source_mode": "preview",
+        "products_to_show": 8
+      }
+    },
+    "rilavere_featured_collections": {
+      "type": "rilavere-featured-collections",
+      "blocks": {
+        "tree": { "type": "collection", "settings": { "label": "Tree of Life" } },
+        "nature": { "type": "collection", "settings": { "label": "Nature & Wildlife" } },
+        "coastal": { "type": "collection", "settings": { "label": "Coastal & Ocean" } },
+        "holiday": { "type": "collection", "settings": { "label": "Holiday & Winter" } },
+        "fantasy": { "type": "collection", "settings": { "label": "Fantasy & Myth" } },
+        "western": { "type": "collection", "settings": { "label": "Western & Americana" } }
+      },
+      "block_order": ["tree", "nature", "coastal", "holiday", "fantasy", "western"],
+      "settings": {
+        "heading": "Featured Collections.",
+        "text": "<p>Six ways into the Rilavere visual world.</p>"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": { "type": "heading", "settings": { "heading": "New depths, quietly revealed.", "heading_size": "h1" } },
+        "paragraph": { "type": "paragraph", "settings": { "text": "<p>New pieces, studio notes, and ways to live with art beyond the surface.</p>" } },
+        "email_form": { "type": "email_form", "settings": {} }
+      },
+      "block_order": ["heading", "paragraph", "email_form"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 96
+      }
+    },
+    "rilavere_brand_story": {
+      "type": "rilavere-brand-story",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "show_seal": true,
+        "heading": "Art changes as the light moves.",
+        "text": "<p>Rilavere brings colour, raised detail, and reflected light into one changing surface. The work reveals different points of emphasis as the room and viewing angle change.</p>",
+        "link_label": "Read our story",
+        "link": ""
+      }
+    },
+    "rilavere_trust_band": {
+      "type": "rilavere-trust-band",
+      "blocks": {
+        "provenance": { "type": "statement", "settings": { "label": "ORIGINAL RILAVERE PROVENANCE" } },
+        "surface": { "type": "statement", "settings": { "label": "DIMENSIONAL RELIEF SURFACE" } },
+        "light": { "type": "statement", "settings": { "label": "SHAPED BY LIGHT & COLOR" } },
+        "checkout": { "type": "statement", "settings": { "label": "CHECKOUT POWERED BY SHOPIFY" } }
+      },
+      "block_order": ["provenance", "surface", "light", "checkout"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "rilavere_hero",
+    "rilavere_brand_origin",
+    "selected_pieces",
+    "rilavere_reviews",
+    "rilavere_art_finder",
+    "rilavere_concept_video",
+    "rilavere_shop_by",
+    "rilavere_new_arrivals",
+    "rilavere_featured_collections",
+    "newsletter",
+    "rilavere_brand_story",
+    "rilavere_trust_band"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Rilavere Shopify Listings"
+  short_description: "Create verified, classified Rilavere Shopify listings"
+  default_prompt: "Use $creating-rilavere-shopify-listings to prepare and verify a Rilavere Shopify product listing from a local media folder."

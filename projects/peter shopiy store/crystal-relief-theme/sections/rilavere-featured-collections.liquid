@@ -1,0 +1,85 @@
+{%- liquid
+  assign collection_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign collection_count = collection_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if collection_count > 0 or request.design_mode -%}
+<section class="rilavere-featured-collections">
+  <div class="page-width">
+    <div class="rilavere-section-heading">
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="rilavere-featured-collections__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_title = block.settings.label | default: block.settings.collection.title
+          assign tile_image = block.settings.image
+          if tile_image == blank
+            assign tile_image = block.settings.collection.image
+          endif
+          if tile_image == blank
+            for collection_product in block.settings.collection.products limit: 1
+              assign tile_image = collection_product.featured_image
+            endfor
+          endif
+        -%}
+        {%- if block.settings.collection != blank -%}
+          <a class="rilavere-featured-collections__item" href="{{ block.settings.collection.url }}" {{ block.shopify_attributes }}>
+            {%- if tile_image != blank -%}
+              {{ tile_image | image_url: width: 1600 | image_tag: widths: '500, 750, 1000, 1300, 1600', sizes: '(min-width: 990px) 33vw, 82vw', loading: 'lazy', class: 'rilavere-featured-collections__image', alt: tile_title }}
+            {%- endif -%}
+            <span class="rilavere-featured-collections__label">{{ tile_title | escape }}</span>
+          </a>
+        {%- elsif request.design_mode -%}
+          <div class="rilavere-featured-collections__item" {{ block.shopify_attributes }}>
+            {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-featured-collections__image', alt: tile_title %}
+            <span class="rilavere-featured-collections__label">{{ tile_title | escape }} — select collection</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured collections",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "default": "Featured Collections.", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>Six ways into the Rilavere visual world.</p>", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Shopify collection" },
+        { "type": "text", "id": "label", "label": "Optional title override" },
+        { "type": "textarea", "id": "descriptor", "label": "Optional descriptor" },
+        { "type": "image_picker", "id": "image", "label": "Optional image override" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collections",
+      "blocks": [
+        { "type": "collection", "settings": { "label": "Tree of Life" } },
+        { "type": "collection", "settings": { "label": "Nature & Wildlife" } },
+        { "type": "collection", "settings": { "label": "Coastal & Ocean" } },
+        { "type": "collection", "settings": { "label": "Holiday & Winter" } },
+        { "type": "collection", "settings": { "label": "Fantasy & Myth" } },
+        { "type": "collection", "settings": { "label": "Western & Americana" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

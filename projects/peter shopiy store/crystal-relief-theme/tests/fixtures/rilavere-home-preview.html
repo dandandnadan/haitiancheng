@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rilavere homepage review fixture</title>
+    <link rel="stylesheet" href="../../assets/base.css">
+    <link rel="stylesheet" href="../../assets/component-card.css">
+    <link rel="stylesheet" href="../../assets/component-price.css">
+    <link rel="stylesheet" href="../../assets/component-newsletter.css">
+    <link rel="stylesheet" href="../../assets/newsletter-section.css">
+    <link rel="stylesheet" href="../../assets/rilavere-brand.css">
+    <link rel="stylesheet" href="../../assets/rilavere-home.css">
+    <link rel="stylesheet" href="../../assets/rilavere-commerce.css">
+    <link rel="stylesheet" href="../../assets/rilavere-discovery-v2.css">
+    <link rel="stylesheet" href="../../assets/rilavere-story-v2.css">
+    <link rel="stylesheet" href="../../assets/rilavere-footer.css">
+    <script src="../../assets/rilavere-header-pinning.js" defer></script>
+    <script type="module" src="../../assets/rilavere-art-finder.js"></script>
+    <script type="module" src="../../assets/rilavere-tabs.js"></script>
+    <script type="module" src="../../assets/rilavere-concept-video.js"></script>
+    <style>
+      :root {
+        --page-width: 140rem;
+        --page-width-margin: 0rem;
+        --font-body-family: Arial, sans-serif;
+        --font-heading-family: Georgia, serif;
+        --font-body-scale: 1;
+        --font-heading-scale: 1;
+        --color-background: 242, 232, 216;
+        --color-foreground: 17, 17, 17;
+        --color-button: 17, 17, 17;
+        --color-button-text: 252, 248, 241;
+        --color-secondary-button: 242, 232, 216;
+        --color-secondary-button-text: 17, 17, 17;
+        --alpha-button-background: 1;
+        --alpha-button-border: 1;
+        --buttons-radius: 12px;
+        --buttons-radius-outset: 12px;
+        --buttons-border-width: 1px;
+        --buttons-border-opacity: 1;
+        --buttons-shadow-opacity: 0;
+        --buttons-shadow-horizontal-offset: 0;
+        --buttons-shadow-vertical-offset: 0;
+        --buttons-shadow-blur-radius: 0;
+        --buttons-border-offset: 0.3px;
+        --media-radius: 0;
+        --media-border-width: 0;
+        --media-border-opacity: 0;
+        --media-shadow-opacity: 0;
+        --card-image-padding: 0;
+        --card-corner-radius: 0;
+        --card-text-alignment: left;
+        --card-border-width: 0;
+        --card-border-opacity: 0;
+        --card-shadow-opacity: 0;
+        --grid-desktop-horizontal-spacing: 3rem;
+        --grid-mobile-horizontal-spacing: 1.5rem;
+      }
+
+      html {
+        font-size: 62.5%;
+      }
+
+      body {
+        margin: 0;
+        font-size: 1.6rem;
+      }
+
+      .fixture-header .header {
+        min-height: 8.4rem;
+      }
+
+      .fixture-menu {
+        display: none;
+        color: inherit;
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .fixture-header nav {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+      }
+
+      .fixture-header nav a,
+      .fixture-header__tools a {
+        color: inherit;
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .fixture-header__tools {
+        display: flex;
+        justify-content: flex-end;
+        gap: 2.4rem;
+      }
+
+      .fixture-products {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(26rem, 28vw);
+        gap: clamp(2.4rem, 3.4vw, 5.2rem);
+        margin: 0;
+        padding: 0 0 1.2rem;
+        list-style: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+
+      .fixture-product {
+        scroll-snap-align: start;
+      }
+
+      .fixture-product img {
+        display: block;
+        width: 100%;
+        height: min(38rem, 28vw);
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+
+      .fixture-product h3 {
+        margin: 2rem 0 0.8rem;
+        font-size: 2.2rem;
+      }
+
+      .fixture-product p {
+        margin: 0;
+        color: var(--rilavere-muted);
+      }
+
+      .fixture-newsletter {
+        padding: 10rem 3rem;
+        text-align: center;
+      }
+
+      .fixture-newsletter p {
+        max-width: 52rem;
+        margin: 2.4rem auto;
+      }
+
+      .fixture-newsletter form {
+        max-width: 48rem;
+        display: flex;
+        gap: 1rem;
+        margin: 3rem auto 0;
+      }
+
+      .fixture-newsletter input {
+        min-width: 0;
+        flex: 1;
+        min-height: 4.8rem;
+        padding: 0 1.6rem;
+        border: 1px solid var(--rilavere-ink);
+        background: transparent;
+      }
+
+      .fixture-footer {
+        padding: 7rem 0;
+      }
+
+      .fixture-footer__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 4rem;
+      }
+
+      .fixture-footer p {
+        max-width: 44rem;
+        margin: 2rem 0 0;
+        color: rgba(252, 248, 241, 0.7);
+      }
+
+      @media (max-width: 749px) {
+        .fixture-header .header {
+          min-height: 7.2rem;
+        }
+
+        .fixture-menu {
+          display: block;
+        }
+
+        .fixture-header nav,
+        .fixture-header__tools a:first-child {
+          display: none;
+        }
+
+        .fixture-products {
+          grid-auto-columns: 82vw;
+        }
+
+        .fixture-product img {
+          height: 34rem;
+        }
+
+        .fixture-newsletter form {
+          flex-direction: column;
+        }
+
+        .fixture-footer__inner {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body class="template-index gradient">
+    <header class="section-header fixture-header">
+      <div class="header-wrapper header-wrapper--rilavere-overlay">
+        <div class="header header--rilavere-home header--middle-left header--mobile-center header--has-menu page-width">
+          <a href="#" class="fixture-menu">Menu</a>
+          <div class="header__heading">
+            <a href="#" class="header__heading-link link focus-inset">
+              <span class="rilavere-header-brand" aria-label="Rilavere">
+                <img class="rilavere-header-brand__logo" src="../../assets/rilavere-primary-logo.svg" alt="Rilavere" width="1200" height="360">
+                <img class="rilavere-header-brand__mark" src="../../assets/rilavere-primary-mark.svg" alt="Rilavere" width="320" height="320">
+              </span>
+            </a>
+          </div>
+          <nav class="header__inline-menu" aria-label="Primary navigation">
+            <a class="header__menu-item" href="#"><span class="header__active-menu-item">Shop</span></a>
+            <a class="header__menu-item" href="#">Collections</a>
+            <a class="header__menu-item" href="#RilavereFinder">Art Finder</a>
+            <a class="header__menu-item" href="#RilavereRelief">The Relief</a>
+            <a class="header__menu-item" href="#RilavereOrigin">Our Story</a>
+          </nav>
+          <div class="header__icons fixture-header__tools">
+            <a href="#">Search</a>
+            <a href="#">Bag 0</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="MainContent">
+      <section class="rilavere-hero rilavere-hero--motion" style="--rilavere-hero-overlay: .45;">
+        <picture class="rilavere-hero__media">
+          <img class="rilavere-hero__image" src="../../assets/rilavere-life-tree-hero.webp" alt="Colorful Tree of Life relief artwork in a warm interior" width="1672" height="941">
+        </picture>
+        <div class="rilavere-hero__shade" aria-hidden="true"></div>
+        <div class="rilavere-hero__content page-width">
+          <h1>COLOR, HELD IN RELIEF.</h1>
+          <div class="rilavere-hero__text"><p>Dimensional artwork shaped by color, light, and a raised surface.</p></div>
+          <div class="rilavere-hero__actions">
+            <a class="button rilavere-button rilavere-button--amber" href="#">Browse pieces</a>
+            <a class="button rilavere-button rilavere-button--dark" href="#RilavereRelief">See the relief</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="RilavereOrigin" class="rilavere-origin">
+        <div class="page-width rilavere-origin__grid">
+          <div class="rilavere-origin__identity">
+            <img class="rilavere-origin__seal" src="../../assets/rilavere-original-seal.svg" alt="Rilavere ORIGINAL provenance seal" width="1000" height="360">
+            <p class="rilavere-origin__definition">ORIGINAL identifies authentic Rilavere provenance.</p>
+          </div>
+          <div class="rilavere-origin__statement">
+            <h2>Art beyond the surface.</h2>
+            <div class="rilavere-origin__text">
+              <p>Rilavere explores the space beyond the flat print—where light catches raised detail and color takes on a changing presence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="RilavereFeaturedPieces" class="collection collection--rilavere-rail rilavere-rail-shell">
+        <div class="page-width">
+          <div class="collection__title title-wrapper"><h2 class="title">Selected Pieces.</h2></div>
+          <ul class="fixture-products">
+          <li class="fixture-product">
+            <img src="../../assets/rilavere-life-tree-hero.webp" alt="Tree of Life relief artwork" width="1672" height="941">
+            <h3>Tree of Life</h3>
+            <p>Shopify product price</p>
+          </li>
+          <li class="fixture-product">
+            <img src="../../assets/rilavere-relief-detail.webp" alt="Colorful raised relief detail" width="1600" height="1600">
+            <h3>Color in Relief</h3>
+            <p>Shopify product price</p>
+          </li>
+          <li class="fixture-product">
+            <img src="../../assets/rilavere-relief-angle.webp" alt="Angled relief artwork detail" width="1600" height="1600">
+            <h3>Light Across the Surface</h3>
+            <p>Shopify product price</p>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rilavere-reviews rilavere-rail-shell">
+        <div class="page-width rilavere-editor-note">Theme Editor preview: add sourced customer reviews. This section is hidden on the live storefront while empty.</div>
+      </section>
+
+      <rilavere-art-finder id="RilavereFinder" class="rilavere-finder-v2" data-enabled="false" data-base-url="/collections/all" data-subject-key="filter.p.m.custom.subject" data-mood-key="filter.p.m.custom.mood" data-format-key="filter.p.m.custom.format">
+        <div class="page-width">
+          <div class="rilavere-finder-v2__intro"><h2>Find the piece that feels like you.</h2><p>Choose a subject, a mood, and a format to browse matching pieces.</p></div>
+          <div class="rilavere-finder-v2__steps">
+            <fieldset><legend>Subject</legend><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="Tree of Life" aria-pressed="false">Tree of Life</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="Nature & Wildlife" aria-pressed="false">Nature & Wildlife</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="Coastal & Ocean" aria-pressed="false">Coastal & Ocean</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="Holiday & Winter" aria-pressed="false">Holiday & Winter</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="Fantasy & Myth" aria-pressed="false">Fantasy & Myth</button></fieldset>
+            <fieldset><legend>Mood</legend><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Calm" aria-pressed="false">Calm</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Luminous" aria-pressed="false">Luminous</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Dramatic" aria-pressed="false">Dramatic</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Joyful" aria-pressed="false">Joyful</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Mysterious" aria-pressed="false">Mysterious</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="Festive" aria-pressed="false">Festive</button></fieldset>
+            <fieldset><legend>Format</legend><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="format" data-value="Portrait" aria-pressed="false">Portrait</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="format" data-value="Square" aria-pressed="false">Square</button><button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="format" data-value="Landscape" aria-pressed="false">Landscape</button></fieldset>
+          </div>
+          <a class="button rilavere-button rilavere-button--amber rilavere-finder-v2__submit" aria-disabled="true" tabindex="-1" data-finder-submit>Browse matching pieces</a>
+        </div>
+      </rilavere-art-finder>
+
+      <section id="RilavereRelief"><rilavere-concept-video class="rilavere-concept-video" role="group" aria-describedby="FixtureConceptVideoDescription"><p id="FixtureConceptVideoDescription" class="visually-hidden">A close study of Rilavere relief artwork moving through colour, light, scale, and interior settings.</p><video loop muted playsinline preload="none" poster="../../assets/rilavere-concept-film-poster.webp"><source src="../../assets/rilavere-concept-film-v1.mp4" type="video/mp4"></video><button type="button" class="rilavere-concept-video__toggle" data-video-toggle>Play film</button></rilavere-concept-video></section>
+
+      <section class="rilavere-shop-by"><div class="page-width"><div class="rilavere-section-heading"><h2>Find the right presence.</h2><p>Begin with scale or let colour lead the way.</p></div><rilavere-tabs><div class="rilavere-shop-by__tabs" role="tablist" aria-label="Artwork discovery"><button class="rilavere-shop-by__tab" type="button" role="tab" id="FixtureSizeTab" aria-controls="FixtureSizePanel" aria-selected="true" tabindex="0">Shop by Size</button><button class="rilavere-shop-by__tab" type="button" role="tab" id="FixtureColourTab" aria-controls="FixtureColourPanel" aria-selected="false" tabindex="-1">Art by Colour</button></div><div id="FixtureSizePanel" role="tabpanel" aria-labelledby="FixtureSizeTab"><div class="rilavere-shop-by__track"><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-buffalo.webp" alt="Small preview" width="1254" height="1254"><h3>Small</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-cardinal.webp" alt="Medium preview" width="1254" height="1254"><h3>Medium</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-lighthouse.webp" alt="Large preview" width="1254" height="1254"><h3>Large</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-mermaid.webp" alt="Statement preview" width="1024" height="1536"><h3>Statement</h3></div></div></div><div id="FixtureColourPanel" role="tabpanel" aria-labelledby="FixtureColourTab" hidden><div class="rilavere-shop-by__track"><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-buffalo.webp" alt="Warm Neutrals" width="1254" height="1254"><h3>Warm Neutrals</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-lighthouse.webp" alt="Blue and Teal" width="1254" height="1254"><h3>Blue &amp; Teal</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-holiday.webp" alt="Green" width="1254" height="1254"><h3>Green</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-cardinal.webp" alt="Red and Amber" width="1254" height="1254"><h3>Red &amp; Amber</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-preview-owl.webp" alt="Black and White" width="1254" height="1254"><h3>Black &amp; White</h3></div><div class="rilavere-shop-by__card"><img class="rilavere-shop-by__image" src="../../assets/rilavere-life-tree-hero.webp" alt="Multicolour" width="1672" height="941"><h3>Multicolour</h3></div></div></div></rilavere-tabs></div></section>
+
+      <section class="rilavere-new-arrivals rilavere-rail-shell"><div class="page-width"><div class="rilavere-section-heading"><h2>New Arrivals.</h2><p>Preview imagery; replace or bind to a Shopify collection in Theme Editor.</p></div><ul class="rilavere-new-arrivals__track" role="list"><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-buffalo.webp" alt="Preview artwork 1" width="1254" height="1254"><h3>Preview artwork 1</h3></li><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-cardinal.webp" alt="Preview artwork 2" width="1254" height="1254"><h3>Preview artwork 2</h3></li><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-owl.webp" alt="Preview artwork 3" width="1254" height="1254"><h3>Preview artwork 3</h3></li><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-holiday.webp" alt="Preview artwork 4" width="1254" height="1254"><h3>Preview artwork 4</h3></li><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-lighthouse.webp" alt="Preview artwork 5" width="1254" height="1254"><h3>Preview artwork 5</h3></li><li class="rilavere-new-arrivals__item"><img class="rilavere-new-arrivals__image" src="../../assets/rilavere-preview-mermaid.webp" alt="Preview artwork 6" width="1024" height="1536"><h3>Preview artwork 6</h3></li></ul></div></section>
+
+      <section class="rilavere-featured-collections"><div class="page-width"><div class="rilavere-section-heading"><h2>Featured Collections.</h2><p>Theme Editor preview; add valid collection destinations before publishing.</p></div><div class="rilavere-featured-collections__grid"><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-life-tree-hero.webp" alt="Tree of Life" width="1672" height="941"><span class="rilavere-featured-collections__label">Tree of Life</span></div><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-preview-owl.webp" alt="Nature and Wildlife" width="1254" height="1254"><span class="rilavere-featured-collections__label">Nature &amp; Wildlife</span></div><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-preview-lighthouse.webp" alt="Coastal and Ocean" width="1254" height="1254"><span class="rilavere-featured-collections__label">Coastal &amp; Ocean</span></div><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-preview-holiday.webp" alt="Holiday and Winter" width="1254" height="1254"><span class="rilavere-featured-collections__label">Holiday &amp; Winter</span></div><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-preview-mermaid.webp" alt="Fantasy and Myth" width="1024" height="1536"><span class="rilavere-featured-collections__label">Fantasy &amp; Myth</span></div><div class="rilavere-featured-collections__item"><img class="rilavere-featured-collections__image" src="../../assets/rilavere-preview-buffalo.webp" alt="Western and Americana" width="1254" height="1254"><span class="rilavere-featured-collections__label">Western &amp; Americana</span></div></div></div></section>
+
+      <section class="newsletter fixture-newsletter">
+        <div class="newsletter__wrapper">
+          <h2>New depths, quietly revealed.</h2>
+          <p>New pieces, studio notes, and ways to live with art beyond the surface.</p>
+          <form><label class="visually-hidden" for="fixture-email">Email</label><input id="fixture-email" name="contact[email]" type="email" autocomplete="email" spellcheck="false" placeholder="Email address…"><button class="button" type="submit">Subscribe</button></form>
+        </div>
+      </section>
+
+      <section class="rilavere-brand-story"><div class="page-width rilavere-brand-story__grid"><div class="rilavere-brand-story__media"><img src="../../assets/rilavere-relief-detail.webp" alt="Close view of raised colourful Rilavere artwork details" width="1600" height="1600"></div><div class="rilavere-brand-story__copy"><img class="rilavere-brand-story__seal" src="../../assets/rilavere-original-seal.svg" alt="Rilavere ORIGINAL provenance seal" width="1000" height="360"><h2>Art changes as the light moves.</h2><p>Rilavere brings colour, raised detail, and reflected light into one changing surface.</p></div></div></section>
+
+      <section class="rilavere-trust-band"><div class="page-width"><ul class="rilavere-trust-band__list"><li><strong>ORIGINAL RILAVERE PROVENANCE</strong></li><li><strong>DIMENSIONAL RELIEF SURFACE</strong></li><li><strong>SHAPED BY LIGHT &amp; COLOR</strong></li><li><strong>CHECKOUT POWERED BY SHOPIFY</strong></li></ul></div></section>
+    </main>
+
+    <footer id="Footer" class="footer footer--rilavere fixture-footer">
+      <div class="footer__content-top page-width">
+        <div class="footer__blocks-wrapper grid">
+          <div class="footer-block footer-block--brand-information">
+            <img class="rilavere-header-brand__logo" src="../../assets/rilavere-primary-logo-light.svg" alt="Rilavere" width="1200" height="360">
+            <p>Dimensional relief art shaped by light, color, and an expressive raised surface.</p>
+          </div>
+          <div class="footer-block footer-block--link-list"><h2 class="footer-block__heading">Shop</h2><ul class="list-unstyled"><li>Selected Pieces</li><li>New Arrivals</li><li>Featured Collections</li></ul></div>
+          <div class="footer-block footer-block--link-list"><h2 class="footer-block__heading">About</h2><ul class="list-unstyled"><li>Our Story</li><li>The Relief</li><li>ORIGINAL provenance</li></ul></div>
+          <div class="footer-block footer-block--link-list"><h2 class="footer-block__heading">Help</h2><ul class="list-unstyled"><li>Contact</li><li>Delivery &amp; Returns</li><li>Policies</li></ul></div>
+        </div>
+      </div>
+      <div class="footer__content-bottom page-width fixture-footer__inner">
+        <p>Social links · Shopify Markets · Payment icons · Verified certifications</p>
+        <p>© Rilavere</p>
+      </div>
+    </footer>
+    <script>
+      document.documentElement.dataset.viewportWidth = String(window.innerWidth);
+      document.documentElement.dataset.scrollWidth = String(document.documentElement.scrollWidth);
+      document.documentElement.dataset.headerHeight = String(
+        Math.round(document.querySelector('.section-header').getBoundingClientRect().height),
+      );
+      document.documentElement.dataset.headerWrapperHeight = String(
+        Math.round(document.querySelector('.header-wrapper').getBoundingClientRect().height),
+      );
+      document.documentElement.dataset.originHeight = String(
+        Math.round(document.querySelector('#RilavereOrigin').getBoundingClientRect().height),
+      );
+      const firstMenuItem = document.querySelector('.header__menu-item');
+      document.documentElement.dataset.menuWhiteSpace = getComputedStyle(firstMenuItem).whiteSpace;
+      document.documentElement.dataset.menuWidth = String(
+        Math.round(document.querySelector('.header__inline-menu').getBoundingClientRect().width),
+      );
+      const overflow = [...document.body.querySelectorAll('*')]
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            element: element.tagName.toLowerCase() + (element.className ? '.' + String(element.className).replaceAll(' ', '.') : ''),
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+          };
+        })
+        .filter((item) => item.left < -1 || item.right > window.innerWidth + 1)
+        .slice(0, 24);
+      const debug = document.createElement('pre');
+      debug.id = 'viewport-debug';
+      debug.hidden = true;
+      debug.textContent = JSON.stringify(overflow);
+      document.body.append(debug);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+{%- assign finder_base_url = section.settings.results_collection.url | default: routes.all_products_collection_url -%}
+{%- if section.settings.enable_matching or request.design_mode -%}
+<rilavere-art-finder
+  id="RilavereFinder"
+  class="rilavere-finder-v2"
+  data-enabled="{{ section.settings.enable_matching }}"
+  data-base-url="{{ finder_base_url }}"
+  data-subject-key="{{ section.settings.subject_filter_key | escape }}"
+  data-mood-key="{{ section.settings.mood_filter_key | escape }}"
+  data-format-key="{{ section.settings.format_filter_key | escape }}"
+>
+  <div class="page-width">
+    <div class="rilavere-finder-v2__intro">
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="rilavere-finder-v2__steps">
+      <fieldset>
+        <legend>Subject</legend>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == 'subject' -%}
+            <button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="subject" data-value="{{ block.settings.value | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              {{ block.settings.label | escape }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </fieldset>
+      <fieldset>
+        <legend>Mood</legend>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == 'mood' -%}
+            <button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="mood" data-value="{{ block.settings.value | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              {{ block.settings.label | escape }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </fieldset>
+      <fieldset>
+        <legend>Format</legend>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == 'format' -%}
+            <button type="button" class="rilavere-finder-v2__option" data-finder-option data-group="format" data-value="{{ block.settings.value | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              {{ block.settings.label | escape }}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </fieldset>
+    </div>
+    <a class="button rilavere-button rilavere-button--amber rilavere-finder-v2__submit" aria-disabled="true" tabindex="-1" data-finder-submit>
+      {{ section.settings.button_label | escape }}
+    </a>
+    {%- if request.design_mode -%}
+      <p class="rilavere-finder-v2__editor-note">Product metafields and Shopify Search & Discovery filters must be configured before live matching is accepted.</p>
+    {%- endif -%}
+  </div>
+</rilavere-art-finder>
+{%- else -%}
+  <section id="RilavereFinder" class="rilavere-finder-v2 rilavere-finder-v2--pending">
+    <div class="page-width">
+      <div class="rilavere-finder-v2__intro">
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.pending_text != blank -%}<div class="rte">{{ section.settings.pending_text }}</div>{%- endif -%}
+      </div>
+      <a class="button rilavere-button rilavere-button--amber" href="{{ finder_base_url }}">Browse all pieces</a>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rilavere Art Finder",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "default": "Find the piece that feels like you.", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>Choose a subject, a mood, and a format to browse matching pieces.</p>", "label": "Text" },
+    { "type": "richtext", "id": "pending_text", "default": "<p>Art Finder matching will open after the catalogue filters are ready. Until then, browse every available piece.</p>", "label": "Text while live matching is disabled" },
+    { "type": "collection", "id": "results_collection", "label": "Results collection" },
+    { "type": "checkbox", "id": "enable_matching", "default": false, "label": "Enable live matching after filters are configured" },
+    { "type": "text", "id": "subject_filter_key", "default": "filter.p.m.custom.subject", "label": "Subject filter key" },
+    { "type": "text", "id": "mood_filter_key", "default": "filter.p.m.custom.mood", "label": "Mood filter key" },
+    { "type": "text", "id": "format_filter_key", "default": "filter.p.m.custom.format", "label": "Format filter key" },
+    { "type": "text", "id": "button_label", "default": "Browse matching pieces", "label": "Button label" }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Finder option",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Group",
+          "options": [
+            { "value": "subject", "label": "Subject" },
+            { "value": "mood", "label": "Mood" },
+            { "value": "format", "label": "Format" }
+          ],
+          "default": "subject"
+        },
+        { "type": "text", "id": "label", "default": "Tree of Life", "label": "Label" },
+        { "type": "text", "id": "value", "default": "Tree of Life", "label": "Filter value" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere Art Finder",
+      "blocks": [
+        { "type": "option", "settings": { "group": "subject", "label": "Tree of Life", "value": "Tree of Life" } },
+        { "type": "option", "settings": { "group": "subject", "label": "Nature & Wildlife", "value": "Nature & Wildlife" } },
+        { "type": "option", "settings": { "group": "subject", "label": "Coastal & Ocean", "value": "Coastal & Ocean" } },
+        { "type": "option", "settings": { "group": "subject", "label": "Holiday & Winter", "value": "Holiday & Winter" } },
+        { "type": "option", "settings": { "group": "subject", "label": "Fantasy & Myth", "value": "Fantasy & Myth" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Calm", "value": "Calm" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Luminous", "value": "Luminous" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Dramatic", "value": "Dramatic" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Joyful", "value": "Joyful" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Mysterious", "value": "Mysterious" } },
+        { "type": "option", "settings": { "group": "mood", "label": "Festive", "value": "Festive" } },
+        { "type": "option", "settings": { "group": "format", "label": "Portrait", "value": "Portrait" } },
+        { "type": "option", "settings": { "group": "format", "label": "Square", "value": "Square" } },
+        { "type": "option", "settings": { "group": "format", "label": "Landscape", "value": "Landscape" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="rilavere-logo-light-title rilavere-logo-light-desc">
+  <title id="rilavere-logo-light-title">RILAVERE</title>
+  <desc id="rilavere-logo-light-desc">Light Rilavere dimensional relief art logo for dark surfaces.</desc>
+  <g transform="translate(50 20)">
+    <g fill="none" stroke="#fcf8f1">
+      <path d="M18 8H302V312H18Z" stroke-width="10"/>
+      <path d="M38 287H282" stroke-width="3" opacity=".25"/>
+    </g>
+    <path d="M104 252V68H176C230 68 260 95 260 139C260 171 243 194 213 205L269 252H215L169 213H149V252H104ZM149 108V174H174C201 174 216 162 216 141C216 119 201 108 174 108H149Z" fill="none" stroke="#fcf8f1" stroke-width="9" opacity=".18" transform="translate(9 10)"/>
+    <path d="M104 252V68H176C230 68 260 95 260 139C260 171 243 194 213 205L269 252H215L169 213H149V252H104ZM149 108V174H174C201 174 216 162 216 141C216 119 201 108 174 108H149Z" fill="#fcf8f1" fill-rule="evenodd"/>
+    <path d="M122 230V87H174C216 87 240 106 240 139C240 159 230 175 212 184" fill="none" stroke="#dca567" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M165 195L222 242" fill="none" stroke="#dca567" stroke-width="3" stroke-linecap="round" opacity=".62"/>
+  </g>
+  <g fill="#fcf8f1">
+    <text x="770" y="164" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="400" letter-spacing="15">RILAVERE</text>
+    <path d="M440 196H1100" stroke="#dca567" stroke-width="2"/>
+    <text x="770" y="232" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="7">DIMENSIONAL RELIEF ART</text>
+  </g>
+</svg>
