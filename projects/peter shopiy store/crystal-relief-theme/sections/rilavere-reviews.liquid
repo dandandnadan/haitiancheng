@@ -1,0 +1,78 @@
+{%- liquid
+  assign review_count = 0
+  for block in section.blocks
+    if block.settings.approved_for_publication and block.settings.title != blank and block.settings.body != blank and block.settings.source_url != blank
+      assign review_count = review_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if review_count > 0 -%}
+  <section class="rilavere-reviews rilavere-rail-shell color-{{ section.settings.color_scheme }}">
+    <div class="page-width">
+      <div class="rilavere-section-heading">
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      <div class="rilavere-reviews__track" role="list" aria-label="Customer reviews" tabindex="0">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.approved_for_publication and block.settings.title != blank and block.settings.body != blank and block.settings.source_url != blank -%}
+            <article class="rilavere-review" role="listitem" {{ block.shopify_attributes }}>
+              {%- if block.settings.rating > 0 -%}
+                <p class="rilavere-review__rating" aria-label="{{ block.settings.rating }} out of 5 stars">{{ block.settings.rating }}/5</p>
+              {%- endif -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+              <blockquote>{{ block.settings.body | escape }}</blockquote>
+              {%- if block.settings.reviewer != blank -%}
+                <p>{{ block.settings.reviewer | escape }}{% if block.settings.location != blank %}, {{ block.settings.location | escape }}{% endif %}</p>
+              {%- endif -%}
+              {%- if block.settings.product_label != blank and block.settings.product_url != blank -%}
+                <a href="{{ block.settings.product_url }}">{{ block.settings.product_label | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.source_url != blank -%}
+                <a href="{{ block.settings.source_url }}">{{ block.settings.source_label | default: 'Source' | escape }}</a>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <section class="rilavere-reviews rilavere-rail-shell">
+    <div class="page-width rilavere-editor-note">Add a real customer review and its source before enabling this section on the storefront.</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rilavere reviews",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "default": "scheme-2", "label": "Color scheme" },
+    { "type": "inline_richtext", "id": "heading", "default": "What collectors say.", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>Real customer experiences, added only after their source has been recorded.</p>", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Verified review",
+      "settings": [
+        { "type": "checkbox", "id": "approved_for_publication", "default": false, "label": "Approved for public display after source review" },
+        { "type": "text", "id": "title", "label": "Short title" },
+        { "type": "textarea", "id": "body", "label": "Review" },
+        { "type": "text", "id": "reviewer", "label": "Reviewer display name" },
+        { "type": "text", "id": "location", "label": "Location" },
+        { "type": "range", "id": "rating", "min": 0, "max": 5, "step": 1, "default": 0, "label": "Rating (0 hides rating)" },
+        { "type": "text", "id": "product_label", "label": "Related product label" },
+        { "type": "url", "id": "product_url", "label": "Related product link" },
+        { "type": "text", "id": "source_label", "label": "Source label" },
+        { "type": "url", "id": "source_url", "label": "Source link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Rilavere reviews" }]
+}
+{% endschema %}

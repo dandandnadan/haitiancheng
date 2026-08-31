@@ -1,0 +1,27 @@
+.footer--rilavere .footer__blocks-wrapper {
+  grid-template-columns: minmax(24rem, 1.6fr) repeat(auto-fit, minmax(14rem, 1fr));
+  gap: clamp(3.2rem, 5vw, 7rem);
+}
+
+.footer--rilavere .footer-block--brand-information {
+  max-width: 38rem;
+}
+
+.footer--rilavere .footer-block__heading {
+  font-family: "Rilavere Marcellus", var(--font-heading-family);
+  font-weight: 400;
+}
+
+.footer--rilavere .rilavere-header-brand__logo {
+  width: min(100%, 19rem);
+}
+
+.footer--rilavere .rilavere-header-brand__mark {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .footer--rilavere .footer__blocks-wrapper {
+    grid-template-columns: 1fr;
+  }
+}

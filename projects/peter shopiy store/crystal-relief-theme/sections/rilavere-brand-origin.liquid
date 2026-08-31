@@ -1,0 +1,84 @@
+<section id="RilavereOrigin" class="rilavere-origin color-{{ section.settings.color_scheme }}">
+  <div class="page-width rilavere-origin__grid">
+    <div class="rilavere-origin__identity">
+      {%- if section.settings.show_seal -%}
+        <img
+          class="rilavere-origin__seal"
+          src="{{ 'rilavere-original-seal.svg' | asset_url }}"
+          alt="Rilavere ORIGINAL provenance seal"
+          width="1000"
+          height="360"
+          loading="lazy"
+        >
+      {%- endif -%}
+      <p class="rilavere-origin__definition">
+        ORIGINAL identifies authentic Rilavere provenance.
+      </p>
+    </div>
+
+    <div class="rilavere-origin__statement">
+      <h2>{{ section.settings.heading }}</h2>
+
+      {%- if section.settings.text != blank -%}
+        <div class="rte rilavere-origin__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+        <a class="rilavere-text-link" href="{{ section.settings.link }}">
+          {{ section.settings.link_label | escape }}
+          <span class="visually-hidden"> about Rilavere</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rilavere brand origin",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seal",
+      "default": true,
+      "label": "Show ORIGINAL provenance seal"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Art beyond the surface.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Rilavere explores the space beyond the flat print—where light catches raised detail and color takes on a changing presence.</p>",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "default": "Our approach",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere brand origin"
+    }
+  ]
+}
+{% endschema %}

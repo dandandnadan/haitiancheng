@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" role="img" aria-labelledby="rilavere-lockup-title rilavere-lockup-desc">
+  <title id="rilavere-lockup-title">RILAVERE logo with ORIGINAL provenance seal</title>
+  <desc id="rilavere-lockup-desc">The Rilavere logo paired with its separate provenance seal.</desc>
+  <g>
+    <g transform="translate(42 40) scale(.92)">
+      <path d="M18 8H302V312H18Z" fill="none" stroke="#111" stroke-width="10"/>
+      <path d="M38 287H282" fill="none" stroke="#111" stroke-width="3" opacity=".25"/>
+      <path d="M104 252V68H176C230 68 260 95 260 139C260 171 243 194 213 205L269 252H215L169 213H149V252H104ZM149 108V174H174C201 174 216 162 216 141C216 119 201 108 174 108H149Z" fill="none" stroke="#111" stroke-width="9" opacity=".18" transform="translate(9 10)"/>
+      <path d="M104 252V68H176C230 68 260 95 260 139C260 171 243 194 213 205L269 252H215L169 213H149V252H104ZM149 108V174H174C201 174 216 162 216 141C216 119 201 108 174 108H149Z" fill="#111" fill-rule="evenodd"/>
+      <path d="M122 230V87H174C216 87 240 106 240 139C240 159 230 175 212 184" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+    </g>
+    <g fill="#111">
+      <text x="700" y="191" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="94" letter-spacing="14">RILAVERE</text>
+      <path d="M390 225H1010" stroke="#111" stroke-width="2"/>
+      <text x="700" y="264" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="7">DIMENSIONAL RELIEF ART</text>
+    </g>
+  </g>
+  <path d="M1080 64V356" stroke="#111" stroke-width="2" opacity=".28"/>
+  <g transform="translate(1120 80)">
+    <path d="M0 0H430V260H0Z" fill="none" stroke="#111" stroke-width="7"/>
+    <path d="M16 16H414V244H16Z" fill="none" stroke="#111" stroke-width="2" opacity=".5"/>
+    <text x="215" y="82" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="700" letter-spacing="13" fill="#111">ORIGINAL</text>
+    <text x="215" y="137" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="29" letter-spacing="2" fill="#111">RILAVERE RELIEF™</text>
+    <path d="M54 164H376" stroke="#111" stroke-width="2"/>
+    <text x="215" y="204" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="6" fill="#111">DIMENSIONAL ART</text>
+  </g>
+</svg>

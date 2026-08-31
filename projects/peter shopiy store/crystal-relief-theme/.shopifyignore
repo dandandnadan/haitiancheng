@@ -1,0 +1,4 @@
+.worktrees/**
+.impeccable/**
+tests/**
+FRONTEND_DESIGN_WORKFLOW.md

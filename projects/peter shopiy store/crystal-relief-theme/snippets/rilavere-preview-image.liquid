@@ -1,0 +1,41 @@
+{%- liquid
+  assign preview_index = index | default: 1 | modulo: 6
+  if preview_index == 0
+    assign preview_index = 6
+  endif
+
+  case preview_index
+    when 1
+      assign preview_asset = 'rilavere-preview-buffalo.webp'
+      assign preview_width = 960
+      assign preview_height = 960
+    when 2
+      assign preview_asset = 'rilavere-preview-cardinal.webp'
+      assign preview_width = 960
+      assign preview_height = 960
+    when 3
+      assign preview_asset = 'rilavere-preview-owl.webp'
+      assign preview_width = 960
+      assign preview_height = 960
+    when 4
+      assign preview_asset = 'rilavere-preview-holiday.webp'
+      assign preview_width = 960
+      assign preview_height = 960
+    when 5
+      assign preview_asset = 'rilavere-preview-lighthouse.webp'
+      assign preview_width = 960
+      assign preview_height = 960
+    else
+      assign preview_asset = 'rilavere-preview-mermaid.webp'
+      assign preview_width = 960
+      assign preview_height = 1440
+  endcase
+-%}
+<img
+  class="{{ class }}"
+  src="{{ preview_asset | asset_url }}"
+  alt="{{ alt | escape }}"
+  width="{{ preview_width }}"
+  height="{{ preview_height }}"
+  loading="lazy"
+>

@@ -1,0 +1,160 @@
+{%- liquid
+  assign primary_alt = section.settings.primary_image.alt | default: section.settings.heading | strip_html
+  assign secondary_alt = section.settings.secondary_image.alt | default: section.settings.heading | strip_html
+-%}
+
+<section id="RilavereRelief" class="rilavere-relief color-{{ section.settings.color_scheme }}">
+  <div class="page-width rilavere-relief__grid">
+    <div class="rilavere-relief__copy">
+      <h2>{{ section.settings.heading }}</h2>
+
+      {%- if section.settings.text != blank -%}
+        <div class="rte rilavere-relief__intro">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="rilavere-relief__points">
+          {%- for block in section.blocks -%}
+            <article class="rilavere-relief__point" {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.heading | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="rilavere-relief__media">
+      <figure class="rilavere-relief__figure rilavere-relief__figure--primary">
+        {%- if section.settings.primary_image != blank -%}
+          {{
+            section.settings.primary_image
+            | image_url: width: 1800
+            | image_tag:
+              widths: '550, 750, 1100, 1500, 1800',
+              sizes: '(min-width: 990px) 46vw, 100vw',
+              loading: 'lazy',
+              alt: primary_alt
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'rilavere-relief-detail.webp' | asset_url }}"
+            alt="Close view of raised colorful details on Rilavere artwork"
+            width="1600"
+            height="1600"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </figure>
+
+      <figure class="rilavere-relief__figure rilavere-relief__figure--secondary">
+        {%- if section.settings.secondary_image != blank -%}
+          {{
+            section.settings.secondary_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '400, 550, 750, 900, 1200',
+              sizes: '(min-width: 990px) 28vw, 62vw',
+              loading: 'lazy',
+              alt: secondary_alt
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'rilavere-relief-angle.webp' | asset_url }}"
+            alt="Angled view showing raised glossy surface details"
+            width="1600"
+            height="1600"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rilavere relief story",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-2",
+      "label": "Color scheme"
+    },
+    {
+      "type": "image_picker",
+      "id": "primary_image",
+      "label": "Primary detail image"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Secondary detail image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "The surface is part of the artwork.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Raised glossy details catch surrounding light, revealing shifts in color and depth as the viewing angle changes.</p>",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Detail point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Light",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "default": "Highlights move across the raised surface.",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere relief story",
+      "blocks": [
+        {
+          "type": "point",
+          "settings": {
+            "heading": "Light",
+            "text": "Highlights move across the raised surface."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "heading": "Color",
+            "text": "Glossy details give color a luminous presence."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "heading": "Depth",
+            "text": "Layered height separates focal details from the image beneath."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign render_new_arrivals = true
+  if section.settings.source_mode == 'collection' and request.design_mode == false
+    if section.settings.collection == blank or section.settings.collection.all_products_count == 0
+      assign render_new_arrivals = false
+    endif
+  endif
+-%}
+
+{%- if render_new_arrivals -%}
+  <section class="rilavere-new-arrivals rilavere-rail-shell">
+    <div class="page-width">
+      <div class="rilavere-section-heading">
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+
+      {%- if section.settings.source_mode == 'preview' -%}
+        <ul class="rilavere-new-arrivals__track" role="list" aria-label="New artwork previews" tabindex="0">
+          {%- for block in section.blocks -%}
+            <li class="rilavere-new-arrivals__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '400, 600, 900, 1200, 1400', sizes: '(min-width: 990px) 29vw, 82vw', loading: 'lazy', class: 'rilavere-new-arrivals__image', alt: block.settings.label }}
+              {%- else -%}
+                {% render 'rilavere-preview-image', index: forloop.index, class: 'rilavere-new-arrivals__image', alt: block.settings.label %}
+              {%- endif -%}
+              <h3>{{ block.settings.label | default: 'Preview artwork' | escape }}</h3>
+              {%- if block.settings.link != blank -%}</a>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif section.settings.source_mode == 'collection' and section.settings.collection.all_products_count > 0 -%}
+        <ul class="rilavere-new-arrivals__track product-grid contains-card contains-card--product" role="list" tabindex="0">
+          {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+            <li class="rilavere-new-arrivals__item">
+              {% render 'card-product',
+                card_product: product,
+                media_aspect_ratio: 'adapt',
+                image_shape: 'default',
+                lazy_load: true,
+                show_secondary_image: true,
+                show_vendor: false,
+                show_rating: false,
+                quick_add: 'none',
+                section_id: section.id,
+                product_view_context: 'collection'
+              %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif request.design_mode -%}
+        <div class="rilavere-editor-note">Select a Shopify collection for New Arrivals or change Source to Preview images.</div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rilavere New Arrivals",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "default": "New Arrivals.", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>New forms and subjects being prepared for the Rilavere collection.</p>", "label": "Text" },
+    { "type": "select", "id": "source_mode", "label": "Source", "default": "preview", "options": [{ "value": "preview", "label": "Preview images" }, { "value": "collection", "label": "Shopify collection" }] },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "default": 8, "label": "Products to show" }
+  ],
+  "blocks": [
+    {
+      "type": "preview",
+      "name": "Preview artwork",
+      "settings": [
+        { "type": "text", "id": "label", "default": "Preview artwork", "label": "Label" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "url", "id": "link", "label": "Optional link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rilavere New Arrivals",
+      "blocks": [
+        { "type": "preview", "settings": { "label": "Preview artwork 1" } },
+        { "type": "preview", "settings": { "label": "Preview artwork 2" } },
+        { "type": "preview", "settings": { "label": "Preview artwork 3" } },
+        { "type": "preview", "settings": { "label": "Preview artwork 4" } },
+        { "type": "preview", "settings": { "label": "Preview artwork 5" } },
+        { "type": "preview", "settings": { "label": "Preview artwork 6" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,91 @@
+.rilavere-header-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rilavere-header-brand__logo {
+  display: block;
+  width: clamp(15rem, 14vw, 19rem);
+  height: auto;
+}
+
+.rilavere-header-brand__mark {
+  display: none;
+  width: 3.8rem;
+  height: 3.8rem;
+}
+
+@media screen and (max-width: 749px) {
+  .rilavere-header-brand__logo {
+    display: none;
+  }
+
+  .rilavere-header-brand__mark {
+    display: block;
+  }
+}
+
+.template-index .header--rilavere-home {
+  max-width: none;
+  padding-inline: clamp(2.8rem, 2.4vw, 3.6rem);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: clamp(2.8rem, 4vw, 6.4rem);
+}
+
+.template-index .header--rilavere-home .header__heading-link {
+  justify-self: start;
+}
+
+.template-index .header--rilavere-home .header__inline-menu {
+  justify-self: start;
+  margin-left: 0;
+}
+
+.template-index .header--rilavere-home .rilavere-header-brand__logo {
+  width: clamp(17.6rem, 13vw, 19rem);
+}
+
+.template-index .header--rilavere-home .header__menu-item {
+  padding: 1.2rem 1.4rem;
+  color: rgba(252, 248, 241, 0.86);
+  font-family: "Rilavere Karla", var(--font-body-family);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.template-index .header--rilavere-home .header__menu-item:hover {
+  color: var(--rilavere-surface);
+}
+
+.template-index .header--rilavere-home .header__active-menu-item,
+.template-index .header--rilavere-home details[open] > .header__menu-item {
+  color: var(--rilavere-amber);
+  text-decoration-color: var(--rilavere-amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.7rem;
+}
+
+@media screen and (min-width: 990px) and (max-width: 1099px) {
+  .template-index .header--rilavere-home {
+    padding-inline: 2.4rem;
+    column-gap: 2rem;
+  }
+
+  .template-index .header--rilavere-home .rilavere-header-brand__logo {
+    width: 17.6rem;
+  }
+
+  .template-index .header--rilavere-home .header__menu-item {
+    padding-inline: 0.8rem;
+    font-size: 1.55rem;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .template-index .header--rilavere-home {
+    grid-template-columns: 1fr auto 1fr;
+    padding-inline: 1.6rem;
+  }
+}
