@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rilavere Product Media"
+  short_description: "Create consistent Shopify card and gallery imagery"
+  default_prompt: "Use $creating-rilavere-product-media to create a Shopify media set from these product photos and specifications."
