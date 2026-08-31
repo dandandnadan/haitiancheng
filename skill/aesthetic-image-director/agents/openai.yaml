@@ -1,0 +1,4 @@
+interface:
+  display_name: "文生图UV浮雕"
+  short_description: "根据文字描述直接生成正方形与正圆形两张独立的UV浮雕玻璃画商品图"
+  default_prompt: "Use $aesthetic-image-director 根据我的文字描述，分别生成一张正方形和一张正圆形的UV浮雕玻璃画商品图。"

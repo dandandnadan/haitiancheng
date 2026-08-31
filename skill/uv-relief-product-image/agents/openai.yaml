@@ -1,0 +1,5 @@
+interface:
+  display_name: "UV浮雕商品图"
+  short_description: "生成晶莹透色、层级明显的圆形或方形UV浮雕商品图"
+  brand_color: "#A85D32"
+  default_prompt: "使用 $uv-relief-product-image 把我上传的图片生成正圆形和正方形两款晶莹透色、玻璃感强且高低层级明显的UV光油浮雕商品主图。"
